@@ -1,0 +1,145 @@
+{
+  "meta": {
+    "malware_family": "Win32/Valley.A",
+    "analyst": "Internal Security Team",
+    "analysis_date": "2026-12-11",
+    "incident_id": "d9ee6c06-8045-40c9-94c8-02e76c990aca",
+    "eset_detection": "Win32/Valley.A",
+    "tlp": "WHITE",
+    "confidence": "HIGH"
+  },
+  "files": [
+    {
+      "name": "Rekonsiliasi Akun.zip",
+      "sha256": "be0d1a232a593f6e6020fcc122663966b79819c139ab00f3513af45c8222057a",
+      "md5": "b9e319963405b2423374d1fe41422cdc",
+      "size_bytes": 2931083,
+      "type": "zip",
+      "role": "delivery",
+      "description": "Initial phishing archive delivered via email, lure theme: financial account reconciliation"
+    },
+    {
+      "name": "B12301230102092.exe",
+      "sha256": "019d3ee00b5bdd92618659e6ee0ab8388930be361a5ba30fcb150b1b4f8b0351",
+      "md5": "7df48495e74b3fee8eec204376eb9b82",
+      "size_bytes": 360288,
+      "type": "pe32",
+      "role": "loader-legitimate",
+      "description": "Legitimate signed binary (SETTINGM.exe, Menksoft Mongolian IME) abused for DLL side-loading",
+      "signed": true,
+      "signer": "内蒙古蒙科立软件有限责任公司",
+      "original_name": "SETTINGM.exe",
+      "compiled": "2017-11-30"
+    },
+    {
+      "name": "Is.dlL",
+      "sha256": "633cb7b5381b494f89d9c7bd538d941c9d35e2ca7ffbb23865852b03644d050f",
+      "size_bytes": 4277760,
+      "type": "pe32-dll",
+      "role": "payload-primary",
+      "description": "Main malicious DLL payload. Masquerades as Is.dll. Contains injector, dropper, service installer, and fileless persistence mechanism.",
+      "compiled": "2026-10-29",
+      "pdb": "MSEdgeWebView.pdb",
+      "pdb_guid": "ef26780e-6ca8-4c89-a8a8-a5e49a2f5ec4",
+      "sections": {
+        ".text": {"entropy": 6.592, "size": 1625600},
+        ".rdata": {"entropy": 5.328, "size": 396288},
+        ".data": {"entropy": 4.592, "size": 32768},
+        "._______": {"entropy": 7.490, "size": 1332736, "note": "Obfuscated section name (Chinese chars .正在), high-entropy encrypted payload"},
+        ".rsrc": {"entropy": 7.884, "size": 756224, "note": "Contains noise-padding from legitimate Microsoft OneDrive/Edge resources"},
+        ".reloc": {"entropy": 6.489, "size": 132608}
+      },
+      "exports": [
+        {"name": "is_get_default_setting_info", "address": "0x1001cef0", "note": "All exports point to same address — obfuscated dispatcher"},
+        {"name": "is_get_setting_info", "address": "0x1001cef0"},
+        {"name": "is_set_setting_info", "address": "0x1001cef0"},
+        {"name": "vcruntime140_app", "address": "0x1001cef0"}
+      ]
+    },
+    {
+      "name": "tzres.dll",
+      "sha256": "33a382f208cc5ba6d0d3eb7cd9ee420af61c01625fd6ed74acde1b165ab7f25e",
+      "size_bytes": 2560,
+      "type": "pe32-dll",
+      "role": "decoy",
+      "description": "Decoy DLL with fake timestamp (year 2094) to confuse timeline analysis",
+      "compiled_fake": "2094-07-12"
+    }
+  ],
+  "stage2_hashes": {
+    "process_name": "SettingsDatabase.db-shm.exe",
+    "note": "Polymorphic payload — unique hash per execution instance. All 26 instances detected and deleted by ESET Advanced Memory Scanner.",
+    "detection_window": "2026-10-30T06:34:00Z to 2026-10-30T06:51:00Z",
+    "total_instances": 26,
+    "sha256_list": [
+      "0CCAF5257FEDE2F84B69A28BDCD31A70C2E25B3B7FCEDE8328B332D739827AC3",
+      "05CA09F7F5062799712A989BA29AD5AAA02FFF1F21386DC222C3D6E2DF43F67D",
+      "4C06AD1511856295B707BE9D5CE92787AB28447EF7BD861971C02672021AEBB7",
+      "FB0C88012503F49B97B1482C53945052EF28C4F6C4413205BE183E2E0072322E",
+      "08846C68A53CD7AB32725E92C7C4DC9890D699DDAE98052623CCC9A0BDAE33C8",
+      "16937273F416B8C977115B41B36CA51C6FF8D554A352CEB834FEBCF95B880C7D",
+      "5D05AE63C6C2DC5F81A4EC78B05125E49BB4D8C9F4E7371E43AC2FED32D002CA",
+      "956C6A5B27834C406DBF651E41FFF5119F51DFDE40798045A73A12BCAA64C969",
+      "FEB97D2289B2CF53A3A67918A4AE118CA7C9EFBA57DA81D9422EB99D8F1E4B20",
+      "EAE3B8ECCC5CBA219BB2314DD6421F5ADA5EF3911853229C8C400F891AF45A18",
+      "7BBDE9F3E1A69953308B1B8D888EE3EABE92E6A916611567F94BAE38295ABA14",
+      "32148351C554465FA85B463465A509C70C4B2A1D39B400C0E2EDF045B33663AE",
+      "C275F4105083EA78291D15A5EFB5C5DD2362935B71FCD6607FC098E41DD0B94E",
+      "AADA14ECDD5FA5BFFBE2BB692CE9BF03467B3F98103F5EF5D8C643030754D2FD",
+      "EA7DCF1E8269FEFC5D3C8EF31F2146BA4D35A7F509F6C1771CF6479BDDF951F7",
+      "75D2CD9F69002F5148FFCE854C1BB746C1F1B7825697A47F5C9C71F33C74DD40",
+      "E72C6D7787726CE819094923CB29FE7B6B93FB77C217E499E85D8FF42C1E6892",
+      "E202782724A012FAACC70211E0802F6BE1FD09711EC4F45842F21FB86251D046",
+      "FBDA84D9EC8D53A4354941887AFCB6973DA425E5176357D43C02BA6C2493E29E",
+      "4364130D9549E05D5DE92F2ADD8B7DC144D802C1F9C2E7E2A724CA97D0AD9557",
+      "A5BC48C4AF72772FA399BE857372B0A053B371445A25BED30AB3779ECC3577A5",
+      "1D3FDB82D8085A0036AFEB68E940CC04F1D6CCDFEA13E2B0998134A3676A22AC",
+      "1D19EEB6E7CC0B7F743CAB0634B802D74975BCDE7531AECEE06B92AD61B252B4",
+      "5C3BD9235585AB455D80BBFA8D05ACE0B17C7078B259B8B524F8AA3D68A87BAA",
+      "CCA36B66A32D1A53946622BE4C4658745B0ACA2CD7BA1390CC890666130274CF",
+      "F735D3D62822011E64DC16B7561B573B3BD815943048B379B0C1BA2EA6DDAE63"
+    ]
+  },
+  "registry_artifacts": [
+    {
+      "key": "HKCU\\Console\\0",
+      "type": "binary",
+      "description": "Fileless payload storage — binary blob containing stage-2 shellcode/PE"
+    },
+    {
+      "key": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\*",
+      "type": "string",
+      "description": "Potential autorun persistence entry"
+    },
+    {
+      "key": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\*",
+      "type": "service",
+      "description": "Windows Service persistence — random name, StartType=AutoStart"
+    }
+  ],
+  "process_indicators": [
+    {
+      "name": "SettingsDatabase.db-shm.exe",
+      "description": "Stage-2 payload masquerading as SQLite WAL file"
+    },
+    {
+      "name": "B12301230102092.exe",
+      "description": "Renamed SETTINGM.exe used as side-loading host"
+    }
+  ],
+  "mitre_attack": [
+    {"id": "T1566.001", "name": "Spearphishing Attachment"},
+    {"id": "T1553.005", "name": "Mark-of-the-Web Bypass"},
+    {"id": "T1574.002", "name": "DLL Side-Loading"},
+    {"id": "T1543.003", "name": "Windows Service"},
+    {"id": "T1547.001", "name": "Registry Run Keys"},
+    {"id": "T1055",     "name": "Process Injection"},
+    {"id": "T1027.001", "name": "Binary Padding"},
+    {"id": "T1027",     "name": "Obfuscated Files or Information"},
+    {"id": "T1112",     "name": "Modify Registry"},
+    {"id": "T1056",     "name": "Input Capture (suspected keylogger)"},
+    {"id": "T1105",     "name": "Ingress Tool Transfer"},
+    {"id": "T1036.005", "name": "Masquerading"},
+    {"id": "T1573",     "name": "Encrypted Channel (C2)"}
+  ]
+}

@@ -1,0 +1,26 @@
+# Jangan pernah commit file binary malware tanpa proteksi password
+*.exe
+*.dll
+*.dlL
+*.vhd
+*.vhdx
+*.iso
+*.img
+
+# Kecuali yang sudah di-zip dengan password
+!*_MALWARE.zip
+!*_INFECTED.zip
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+*.swp
+*~
+
+# Output sementara
+*.log
+*.tmp
